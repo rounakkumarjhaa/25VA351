@@ -1,0 +1,13 @@
+{
+  "name": "mt2-practical-exp6",
+  "version": "1.0.0",
+  "description": "MT2 Practical - Experiment 6: Simple Express.js server serving separate HTML files using the fs module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "mongoose": "^9.13.7"
+  }
+}

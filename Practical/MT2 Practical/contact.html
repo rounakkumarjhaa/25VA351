@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact Page</title>
+</head>
+<body>
+    <h1>Contact Us</h1>
+    <p>Email: contact@example.com</p>
+
+    <h3>Send a Message (saves to MongoDB)</h3>
+    <form action="/contact" method="POST">
+        <p><input type="text" name="name" placeholder="Your Name" required></p>
+        <p><input type="email" name="email" placeholder="Your Email" required></p>
+        <p><textarea name="message" placeholder="Your Message" required></textarea></p>
+        <button type="submit">Send</button>
+    </form>
+
+    <p><a href="/">Home</a></p>
+</body>
+</html>
