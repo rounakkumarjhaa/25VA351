@@ -1,0 +1,9 @@
+{
+  "name": "mt1-practical-exp2",
+  "version": "1.0.0",
+  "description": "MT1 Practical - Experiment 2: CRUD operations on files and folders using Node.js fs module",
+  "main": "sync.js",
+  "scripts": {
+    "start": "node sync.js"
+  }
+}
