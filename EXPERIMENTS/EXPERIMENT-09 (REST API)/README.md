@@ -9,7 +9,7 @@ Create a REST API using Express.js and MongoDB (`studentDB.students`):
 
 ## Folder Structure
 ```text
-EXPERIMENT - 9 (REST API)/
+EXPERIMENT-09 (REST API)/
 ├── config/
 │   └── db.js
 ├── models/

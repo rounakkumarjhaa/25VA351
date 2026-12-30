@@ -11,7 +11,7 @@ https://github.com/rounakkumarjhaa/25VA351
 
 ## Folder Structure
 ```text
-EXPERIMENT - 10 (GITHUB PROJECT)/
+EXPERIMENT-10 (GITHUB PROJECT)/
 ├── src/
 │   ├── config/
 │   │   └── db.js
