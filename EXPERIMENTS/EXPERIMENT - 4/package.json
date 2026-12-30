@@ -1,16 +1,18 @@
 {
   "name": "experiment---4",
   "version": "1.0.0",
-  "description": "",
+  "description": "Experiment 4 - Basic GraphQL API using express-graphql",
   "main": "exp.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node exp.js"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": ["graphql", "express-graphql", "25VA351"],
+  "author": "Rounak Kumar Jha",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "express-graphql": "^0.12.0"
+    "express": "^4.21.2",
+    "express-graphql": "^0.12.0",
+    "graphql": "^15.11.0"
   }
 }

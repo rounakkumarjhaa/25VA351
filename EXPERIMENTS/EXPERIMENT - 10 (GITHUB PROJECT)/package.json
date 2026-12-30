@@ -1,0 +1,19 @@
+{
+  "name": "experiment-10-github-project",
+  "version": "1.0.0",
+  "description": "Experiment 10 - Clean MongoDB + Express project structured and pushed to GitHub",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rounakkumarjhaa/25VA351.git"
+  },
+  "author": "Rounak Kumar Jha",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.21.2",
+    "mongoose": "^8.12.1"
+  }
+}

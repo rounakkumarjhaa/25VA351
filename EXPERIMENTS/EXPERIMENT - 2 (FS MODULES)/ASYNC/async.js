@@ -1,47 +1,42 @@
 const fs = require('fs');
-fs.writeFile(
-    'sample.txt','Welcome to Full Stack Dev workshop - 2',(err)=>{
-        if(err){
-            console.log('Error creating File',err);
-        }else{
-            console.log('file created successfully');
+const path = require('path');
+
+const sampleFile = path.join(__dirname, 'sample.txt');
+const exampleFile = path.join(__dirname, 'example.txt');
+
+// 1. Create / Write
+fs.writeFile(sampleFile, 'Welcome to Full Stack Dev workshop - 2', (err) => {
+    if (err) {
+        return console.log('Error creating file:', err);
+    }
+    console.log('1. File created successfully');
+
+    // 2. Read
+    fs.readFile(sampleFile, 'utf8', (err, data) => {
+        if (err) {
+            return console.log('Error reading file:', err);
         }
-    }
-)
+        console.log('2. File Content:', data);
 
-fs.readFile('sample.txt','utf8',(err,data)=>{
-    if(err){
-        console.log('ERROR READING FILE',err);
-        return;
-    }else{
-        console.log('File Content : ');
-        console.log(data);
-    }
-})
+        // 3. Update / Append
+        fs.appendFile(sampleFile, '\nSemester : 3', (err) => {
+            if (err) {
+                return console.log('Error updating file:', err);
+            }
+            console.log('3. File updated successfully');
 
-fs.appendFile('sample.txt','\nSemester : 3',(err)=>{
-    if(err){
-        console.log('Error Updating file',err);
-    }else{
-        console.log('\n File updated successfully');
-    }
-})
-
-fs.writeFile(
-    'example.txt','Welcome to Full Stack Dev workshop - 2',(err)=>{
-        if(err){
-            console.log('Error creating File',err);
-        }else{
-            console.log('file created successfully');
-        }
-    }
-)
-
-fs.unlink('example.txt',(err)=>{
-    if(err){
-        console.error('Error deleting file:',err);
-    }else{
-        console.log('\n4.file deleted successfully!')
-    }
-})
-
+            // 4. Create temporary file and Delete
+            fs.writeFile(exampleFile, 'Temporary file for deletion', (err) => {
+                if (err) {
+                    return console.log('Error creating temp file:', err);
+                }
+                fs.unlink(exampleFile, (err) => {
+                    if (err) {
+                        return console.error('Error deleting file:', err);
+                    }
+                    console.log('4. Temporary file deleted successfully!');
+                });
+            });
+        });
+    });
+});

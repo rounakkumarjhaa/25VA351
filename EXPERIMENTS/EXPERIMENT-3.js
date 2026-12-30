@@ -1,18 +1,17 @@
 const http = require('http');
+
 const PORT = 3001;
 
-const server = http.createServer((req,res)=>{
-    console.log(`Request Recieved : ${req.method} ${req.url}`);
+const server = http.createServer((req, res) => {
+    console.log(`Request Received: ${req.method} ${req.url}`);
 
+    res.statusCode = 200;
+    res.setHeader('Content-Type', 'text/plain');
+    res.setHeader('X-Powered-By', 'Node-js');
 
-res.StatusCode = 200;
-res.setHeader('Content-Type' , 'text/plain');
-res.setHeader('X-powered-By' , 'Node-js');
+    res.end('Hello World');
+});
 
-res.end('Hello World');
-
-})
-
-server.listen(PORT , () => {
-    console.log(`server running at http://localhost:${PORT}`);
-})
+server.listen(PORT, () => {
+    console.log(`Server running at http://localhost:${PORT}`);
+});

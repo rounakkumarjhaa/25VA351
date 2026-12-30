@@ -1,0 +1,13 @@
+{
+  "name": "experiment-7-mongodb-setup",
+  "version": "1.0.0",
+  "description": "Experiment 7 - Install MongoDB and create studentDB database with students collection",
+  "main": "setup.js",
+  "scripts": {
+    "start": "node setup.js"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "mongoose": "^8.12.1"
+  }
+}

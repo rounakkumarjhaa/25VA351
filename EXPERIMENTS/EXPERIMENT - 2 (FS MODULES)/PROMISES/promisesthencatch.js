@@ -1,47 +1,33 @@
-const fs = require("fs").promises;
+const fs = require('fs').promises;
+const path = require('path');
 
-async function writeFile() {
-    try{
-        await fs.writeFile("promises.txt","Hello Students!");
-        console.log("File created and data written successfully");
-    }catch(error){
-        console.log('Error: ',error);
+const filePath = path.join(__dirname, 'promises.txt');
+const renamedPath = path.join(__dirname, 'promises_new.txt');
+
+async function runCrud() {
+    try {
+        // 1. Create / Write
+        await fs.writeFile(filePath, 'Hello Students!');
+        console.log('1. File created and data written successfully');
+
+        // 2. Read
+        const data = await fs.readFile(filePath, 'utf8');
+        console.log('2. File Content:', data);
+
+        // 3. Rename
+        await fs.rename(filePath, renamedPath);
+        console.log('3. File renamed to promises_new.txt successfully');
+
+        // 4. Update / Append
+        await fs.appendFile(renamedPath, '\n Welcome to FSD training');
+        console.log('4. File appended successfully');
+
+        // 5. Read final content
+        const updatedData = await fs.readFile(renamedPath, 'utf8');
+        console.log('5. Updated Content:\n' + updatedData);
+    } catch (error) {
+        console.log('Error:', error);
     }
 }
 
-writeFile();
-
-async function readFile() {
-    try{
-        const data = await fs.readFile("promises.txt","utf8");
-        console.log("File Content : ");
-        console.log(data);
-    }catch(error){
-        console.log('Error: ',error);
-    }
-}
-
-readFile();
-
-async function renameFile() {
-    try{
-        await fs.rename("promises.txt","promises_new.txt");
-        console.log("File renamed successfully");
-    }catch(error){
-        console.log('Error: ',error);
-    }
-}
-
-renameFile();
-
-async function appendFile() {
-    try{
-        await fs.appendFile("promises.txt","\n Welcome to FSD training");
-        console.log("File appended successfully");
-    }catch(error){
-        console.log('Error: ',error);
-    }
-}
-
-appendFile();
-
+runCrud();
